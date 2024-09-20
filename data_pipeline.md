@@ -13,9 +13,7 @@ The data supply chain is  created mostly from global data sources, local data so
 - <U>Supply_chain_mode</U> : Manual Download from the portal
     - Instruction: Manually download from the portal with mentioned steps given in [data_sources.yml](https://github.com/DeltaE/Linking_tool/blob/main/config/data_source.yml)
 
-
 # 2. Climate and Weather Data
-
 ## 2.1  Cutout from ERA5
 - <U>Tag</U>: Global
 - <U>Authority</U>: Copernicus Climate Change Service (C3S), ECMWF, EU.
@@ -25,7 +23,6 @@ The data supply chain is  created mostly from global data sources, local data so
 - <U>Data</U>: [Complete ERA5 global atmospheric reanalysis](https://cds-beta.climate.copernicus.eu/datasets/reanalysis-era5-complete?tab=overview)
 - <U>Description</U>: Solar influx, wind speed (vertical components at 100m), land elevation (heights) time-series data for weather years.
     - <U>Resolution</U>: hourly time-series for .25 arc degree (~ 30km) grids. 
-
 - <U>Use-case</U> :
     - A cutout is one of the basis for this work and associated calculations. 
     - We are using [atlite](https://atlite.readthedocs.io/en/master/index.html) to create the cutout and also to download the [ERA5](https://www.ecmwf.int/en/forecasts/dataset/ecmwf-reanalysis-v5#:~:text=ERA5%20is%20the%20fifth%20generation,Service%20(C3S)%20at%20ECMWF.) data for the cutout. The cutout will be saved as a NetCDF (__.nc__) file. NetCDF is a file format often used for storing large scientific data sets that often involves time-series data, especially in the fields of climate and weather research. Please check this resource for [more about cutout preparation and customization](https://atlite.readthedocs.io/en/latest/examples/create_cutout.html).
@@ -41,14 +38,14 @@ The data supply chain is  created mostly from global data sources, local data so
 
     - Before the data can be downloaded from ERA5, it has to be processed by CDS servers, this might take a while depending on the volume of data requested. This only works if you have in before
 
-    - For linux users, please proceed as follows:
+        - For linux users, please proceed as follows:
 
-    - Steps to install the Copernicus Climate Data Store cdsapi package at your __local Linux/WSL__ (sourced from > [Registered and setup your CDS API key as described](https://cds-beta.climate.copernicus.eu/how-to-api))
-    > step1: Setup the CDS API personal access token <br>
-    > step2: Install the CDS API client. <br>
-    >> Note: atlite currently supports cdsapi <=0.7.2
-    
-     Now your datapipeline to create the ERA5 Cutout is set.
+        - Steps to install the Copernicus Climate Data Store cdsapi package at your __local Linux/WSL__ (sourced from > [Registered and setup your CDS API key as described](https://cds-beta.climate.copernicus.eu/how-to-api))
+        > step1: Setup the CDS API personal access token <br>
+        > step2: Install the CDS API client. <br>
+        >> Note: atlite currently supports cdsapi <=0.7.2
+        
+        Now your datapipeline to create the ERA5 Cutout is set.
 
 # 2. Geospatial Raster/Vectors
 ## 2.1 Boundaries from GADM
@@ -78,7 +75,7 @@ The data supply chain is  created mostly from global data sources, local data so
 - <U>Use-case</U> : These specific areas (raster cells/vectors) are excluded in analysis for site considerations. The modeller can also consider buffer around exclusion areas.
 - <U>Supply_chain_mode</U> : Automated via specific url download. Has dependency on [source_url](https://data-donnees.az.ec.gc.ca/api/file?path=%2Fspecies%2Fprotectrestore%2Fcanadian-protected-conserved-areas-database%2FDatabases%2FProtectedConservedArea_2022.gdb.zip).
 
-# Energy and Emission (Exogenous data)
+# Energy and Emission (exogenous)
   ## Community Energy and Emissions Inventory(CEEI)
 - <U>Tag</U>: Local
 - <U>License</U> : Data obtained through this application is distributed under the [Canadian Open Government License](https://www2.gov.bc.ca/gov/content/data/policy-standards/open-data/open-government-licence-bc).
